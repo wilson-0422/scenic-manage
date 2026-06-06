@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}活动管理 - 景区业态管理系统{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>节庆活动管理</h2>
+    <a href="{{ url_for('events.create') }}" class="btn btn-primary">新增活动</a>
+</div>
+<div class="filter-bar">
+    <form method="GET" action="{{ url_for('events.list_view') }}" class="filter-form">
+        <select name="event_type" class="form-control">
+            <option value="">全部类型</option>
+            <option value="节庆" {% if event_type == '节庆' %}selected{% endif %}>节庆</option>
+            <option value="文化" {% if event_type == '文化' %}selected{% endif %}>文化</option>
+            <option value="演艺" {% if event_type == '演艺' %}selected{% endif %}>演艺</option>
+            <option value="促销" {% if event_type == '促销' %}selected{% endif %}>促销</option>
+        </select>
+        <select name="status" class="form-control">
+            <option value="">全部状态</option>
+            <option value="筹备中" {% if status == '筹备中' %}selected{% endif %}>筹备中</option>
+            <option value="进行中" {% if status == '进行中' %}selected{% endif %}>进行中</option>
+            <option value="已结束" {% if status == '已结束' %}selected{% endif %}>已结束</option>
+        </select>
+        <button type="submit" class="btn btn-secondary">筛选</button>
+    </form>
+</div>
+<div class="table-responsive">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>活动名称</th>
+                <th>类型</th>
+                <th>地点</th>
+                <th>开始日期</th>
+                <th>结束日期</th>
+                <th>预算</th>
+                <th>状态</th>
+                <th>负责人</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for e in events %}
+            <tr>
+                <td><a href="{{ url_for('events.detail', event_id=e.id) }}">{{ e.name }}</a></td>
+                <td>{{ e.event_type }}</td>
+                <td>{{ e.location }}</td>
+                <td>{{ e.start_date }}</td>
+                <td>{{ e.end_date }}</td>
+                <td>¥{{ "%.2f"|format(e.budget) }}</td>
+                <td><span class="badge badge-{{ 'success' if e.status == '进行中' else 'info' if e.status == '筹备中' else 'secondary' }}">{{ e.status }}</span></td>
+                <td>{{ e.responsible_person }}</td>
+                <td>
+                    <a href="{{ url_for('events.detail', event_id=e.id) }}" class="btn btn-sm">查看</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="9" class="empty">暂无活动数据</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

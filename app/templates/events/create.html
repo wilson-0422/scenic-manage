@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}新增活动 - 景区业态管理系统{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>新增节庆活动</h2>
+    <a href="{{ url_for('events.list_view') }}" class="btn">返回列表</a>
+</div>
+<div class="form-card">
+    <form method="POST" action="{{ url_for('events.create') }}">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="name">活动名称</label>
+                <input type="text" id="name" name="name" required class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="event_type">活动类型</label>
+                <select id="event_type" name="event_type" class="form-control">
+                    <option value="节庆">节庆</option>
+                    <option value="文化">文化</option>
+                    <option value="演艺">演艺</option>
+                    <option value="促销">促销</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="location">地点</label>
+            <input type="text" id="location" name="location" required class="form-control">
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="start_date">开始日期</label>
+                <input type="date" id="start_date" name="start_date" required class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="end_date">结束日期</label>
+                <input type="date" id="end_date" name="end_date" required class="form-control">
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="budget">预算（元）</label>
+                <input type="number" id="budget" name="budget" step="0.01" value="0" class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="actual_cost">实际花费（元）</label>
+                <input type="number" id="actual_cost" name="actual_cost" step="0.01" value="0" class="form-control">
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="status">状态</label>
+                <select id="status" name="status" class="form-control">
+                    <option value="筹备中">筹备中</option>
+                    <option value="进行中">进行中</option>
+                    <option value="已结束">已结束</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="responsible_person">负责人</label>
+                <input type="text" id="responsible_person" name="responsible_person" required class="form-control">
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="description">描述</label>
+            <textarea id="description" name="description" rows="3" class="form-control"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">提交</button>
+    </form>
+</div>
+{% endblock %}

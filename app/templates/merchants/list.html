@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}商户列表 - 景区业态管理系统{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>园内商户管理</h2>
+    <a href="{{ url_for('merchants.create') }}" class="btn btn-primary">新增商户</a>
+</div>
+<div class="filter-bar">
+    <form method="GET" action="{{ url_for('merchants.list_view') }}" class="filter-form">
+        <select name="category" class="form-control">
+            <option value="">全部类别</option>
+            <option value="餐饮" {% if category == '餐饮' %}selected{% endif %}>餐饮</option>
+            <option value="零售" {% if category == '零售' %}selected{% endif %}>零售</option>
+            <option value="娱乐" {% if category == '娱乐' %}selected{% endif %}>娱乐</option>
+            <option value="服务" {% if category == '服务' %}selected{% endif %}>服务</option>
+        </select>
+        <select name="status" class="form-control">
+            <option value="">全部状态</option>
+            <option value="运营中" {% if status == '运营中' %}selected{% endif %}>运营中</option>
+            <option value="已停业" {% if status == '已停业' %}selected{% endif %}>已停业</option>
+            <option value="装修中" {% if status == '装修中' %}selected{% endif %}>装修中</option>
+        </select>
+        <input type="text" name="keyword" value="{{ keyword or '' }}" placeholder="搜索商户名称" class="form-control">
+        <button type="submit" class="btn btn-secondary">筛选</button>
+    </form>
+</div>
+<div class="table-responsive">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>商户名称</th>
+                <th>类别</th>
+                <th>联系人</th>
+                <th>联系电话</th>
+                <th>位置</th>
+                <th>状态</th>
+                <th>月租金</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for m in merchants %}
+            <tr>
+                <td><a href="{{ url_for('merchants.detail', merchant_id=m.id) }}">{{ m.name }}</a></td>
+                <td>{{ m.category }}</td>
+                <td>{{ m.contact_person }}</td>
+                <td>{{ m.contact_phone }}</td>
+                <td>{{ m.location }}</td>
+                <td><span class="badge badge-{{ 'success' if m.status == '运营中' else 'warning' if m.status == '装修中' else 'danger' }}">{{ m.status }}</span></td>
+                <td>¥{{ "%.2f"|format(m.monthly_rent) }}</td>
+                <td>
+                    <a href="{{ url_for('merchants.detail', merchant_id=m.id) }}" class="btn btn-sm">查看</a>
+                    <a href="{{ url_for('merchants.edit', merchant_id=m.id) }}" class="btn btn-sm btn-secondary">编辑</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="8" class="empty">暂无商户数据</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

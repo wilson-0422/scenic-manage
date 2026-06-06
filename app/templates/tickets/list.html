@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}票务管理 - 景区业态管理系统{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>票务管理</h2>
+    <a href="{{ url_for('tickets.stats') }}" class="btn btn-secondary">票务统计</a>
+</div>
+<div class="filter-bar">
+    <form method="GET" action="{{ url_for('tickets.list_view') }}" class="filter-form">
+        <select name="ticket_type" class="form-control">
+            <option value="">全部票种</option>
+            <option value="成人票" {% if ticket_type == '成人票' %}selected{% endif %}>成人票</option>
+            <option value="儿童票" {% if ticket_type == '儿童票' %}selected{% endif %}>儿童票</option>
+            <option value="老人票" {% if ticket_type == '老人票' %}selected{% endif %}>老人票</option>
+            <option value="团体票" {% if ticket_type == '团体票' %}selected{% endif %}>团体票</option>
+            <option value="年卡" {% if ticket_type == '年卡' %}selected{% endif %}>年卡</option>
+        </select>
+        <input type="date" name="start_date" value="{{ start_date or '' }}" class="form-control" placeholder="开始日期">
+        <input type="date" name="end_date" value="{{ end_date or '' }}" class="form-control" placeholder="结束日期">
+        <button type="submit" class="btn btn-secondary">筛选</button>
+    </form>
+</div>
+<div class="form-card" style="margin-bottom: 20px;">
+    <h3>新增票务记录</h3>
+    <form method="POST" action="{{ url_for('tickets.create') }}">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="ticket_type">票种</label>
+                <select id="ticket_type" name="ticket_type" required class="form-control">
+                    <option value="成人票">成人票</option>
+                    <option value="儿童票">儿童票</option>
+                    <option value="老人票">老人票</option>
+                    <option value="团体票">团体票</option>
+                    <option value="年卡">年卡</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="category">类别</label>
+                <select id="category" name="category" required class="form-control">
+                    <option value="平日">平日</option>
+                    <option value="周末">周末</option>
+                    <option value="节假日">节假日</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="price">单价（元）</label>
+                <input type="number" id="price" name="price" step="0.01" required class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="quantity">总数量</label>
+                <input type="number" id="quantity" name="quantity" required class="form-control">
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="sold">已售数量</label>
+                <input type="number" id="sold" name="sold" value="0" class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="sale_date">销售日期</label>
+                <input type="date" id="sale_date" name="sale_date" required class="form-control">
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="channel">销售渠道</label>
+            <select id="channel" name="channel" class="form-control">
+                <option value="窗口">窗口</option>
+                <option value="线上">线上</option>
+                <option value="旅行社">旅行社</option>
+                <option value="合作方">合作方</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">提交</button>
+    </form>
+</div>
+<div class="table-responsive">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>票种</th>
+                <th>类别</th>
+                <th>单价</th>
+                <th>总数量</th>
+                <th>已售</th>
+                <th>销售日期</th>
+                <th>渠道</th>
+                <th>销售额</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for t in tickets %}
+            <tr>
+                <td>{{ t.ticket_type }}</td>
+                <td>{{ t.category }}</td>
+                <td>¥{{ "%.2f"|format(t.price) }}</td>
+                <td>{{ t.quantity }}</td>
+                <td>{{ t.sold }}</td>
+                <td>{{ t.sale_date }}</td>
+                <td>{{ t.channel }}</td>
+                <td>¥{{ "%.2f"|format(t.sold * t.price) }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="8" class="empty">暂无票务数据</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

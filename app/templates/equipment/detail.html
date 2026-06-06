@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}{{ equipment.name }} - 设备详情{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>{{ equipment.name }}</h2>
+    <a href="{{ url_for('equipment.list_view') }}" class="btn">返回列表</a>
+</div>
+<div class="detail-card">
+    <div class="detail-row">
+        <span class="detail-label">设备类型</span>
+        <span class="detail-value">{{ equipment.equipment_type }}</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">位置</span>
+        <span class="detail-value">{{ equipment.location }}</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">容量</span>
+        <span class="detail-value">{{ equipment.capacity }}人</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">状态</span>
+        <span class="detail-value"><span class="badge badge-{{ 'success' if equipment.status == '正常' else 'warning' if equipment.status == '维护中' else 'danger' }}">{{ equipment.status }}</span></span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">日检状态</span>
+        <span class="detail-value"><span class="badge badge-{{ 'success' if equipment.daily_check == '已检' else 'danger' }}">{{ equipment.daily_check }}</span></span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">上次维护</span>
+        <span class="detail-value">{{ equipment.last_maintenance or '未记录' }}</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">备注</span>
+        <span class="detail-value">{{ equipment.description or '无' }}</span>
+    </div>
+</div>
+<h3>排班记录</h3>
+<div class="table-responsive">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>日期</th>
+                <th>开始时间</th>
+                <th>结束时间</th>
+                <th>操作员</th>
+                <th>状态</th>
+                <th>备注</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in schedules %}
+            <tr>
+                <td>{{ s.schedule_date }}</td>
+                <td>{{ s.start_time }}</td>
+                <td>{{ s.end_time }}</td>
+                <td>{{ s.operator }}</td>
+                <td><span class="badge badge-{{ 'success' if s.status == '已完成' else 'warning' if s.status == '执行中' else 'info' }}">{{ s.status }}</span></td>
+                <td>{{ s.remarks or '-' }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6" class="empty">暂无排班记录</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

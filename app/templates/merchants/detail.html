@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}{{ merchant.name }} - 商户详情{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>{{ merchant.name }}</h2>
+    <div>
+        <a href="{{ url_for('merchants.edit', merchant_id=merchant.id) }}" class="btn btn-secondary">编辑</a>
+        <form method="POST" action="{{ url_for('merchants.delete', merchant_id=merchant.id) }}" style="display:inline" onsubmit="return confirm('确认删除此商户？')">
+            <button type="submit" class="btn btn-danger">删除</button>
+        </form>
+        <a href="{{ url_for('merchants.list_view') }}" class="btn">返回列表</a>
+    </div>
+</div>
+<div class="detail-card">
+    <div class="detail-row">
+        <span class="detail-label">商户类别</span>
+        <span class="detail-value">{{ merchant.category }}</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">联系人</span>
+        <span class="detail-value">{{ merchant.contact_person }}</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">联系电话</span>
+        <span class="detail-value">{{ merchant.contact_phone }}</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">位置</span>
+        <span class="detail-value">{{ merchant.location }}</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">状态</span>
+        <span class="detail-value"><span class="badge badge-{{ 'success' if merchant.status == '运营中' else 'warning' if merchant.status == '装修中' else 'danger' }}">{{ merchant.status }}</span></span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">合同起止</span>
+        <span class="detail-value">{{ merchant.contract_start }} 至 {{ merchant.contract_end }}</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">月租金</span>
+        <span class="detail-value">¥{{ "%.2f"|format(merchant.monthly_rent) }}</span>
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">备注</span>
+        <span class="detail-value">{{ merchant.description or '无' }}</span>
+    </div>
+</div>
+{% endblock %}

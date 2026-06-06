@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}设备列表 - 景区业态管理系统{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>游乐设备管理</h2>
+    <a href="{{ url_for('equipment.schedule') }}" class="btn btn-secondary">排班管理</a>
+</div>
+<div class="filter-bar">
+    <form method="GET" action="{{ url_for('equipment.list_view') }}" class="filter-form">
+        <select name="equipment_type" class="form-control">
+            <option value="">全部类型</option>
+            <option value="过山车" {% if equipment_type == '过山车' %}selected{% endif %}>过山车</option>
+            <option value="旋转类" {% if equipment_type == '旋转类' %}selected{% endif %}>旋转类</option>
+            <option value="水上项目" {% if equipment_type == '水上项目' %}selected{% endif %}>水上项目</option>
+            <option value="观景设施" {% if equipment_type == '观景设施' %}selected{% endif %}>观景设施</option>
+        </select>
+        <select name="status" class="form-control">
+            <option value="">全部状态</option>
+            <option value="正常" {% if status == '正常' %}selected{% endif %}>正常</option>
+            <option value="维护中" {% if status == '维护中' %}selected{% endif %}>维护中</option>
+            <option value="停用" {% if status == '停用' %}selected{% endif %}>停用</option>
+        </select>
+        <button type="submit" class="btn btn-secondary">筛选</button>
+    </form>
+</div>
+<div class="table-responsive">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>设备名称</th>
+                <th>类型</th>
+                <th>位置</th>
+                <th>容量</th>
+                <th>状态</th>
+                <th>日检状态</th>
+                <th>上次维护</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for e in equipment_list %}
+            <tr>
+                <td><a href="{{ url_for('equipment.detail', equipment_id=e.id) }}">{{ e.name }}</a></td>
+                <td>{{ e.equipment_type }}</td>
+                <td>{{ e.location }}</td>
+                <td>{{ e.capacity }}人</td>
+                <td><span class="badge badge-{{ 'success' if e.status == '正常' else 'warning' if e.status == '维护中' else 'danger' }}">{{ e.status }}</span></td>
+                <td><span class="badge badge-{{ 'success' if e.daily_check == '已检' else 'danger' }}">{{ e.daily_check }}</span></td>
+                <td>{{ e.last_maintenance or '未记录' }}</td>
+                <td>
+                    <a href="{{ url_for('equipment.detail', equipment_id=e.id) }}" class="btn btn-sm">查看</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="8" class="empty">暂无设备数据</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

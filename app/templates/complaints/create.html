@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}登记投诉 - 景区业态管理系统{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>登记游客投诉</h2>
+    <a href="{{ url_for('complaints.list_view') }}" class="btn">返回列表</a>
+</div>
+<div class="form-card">
+    <form method="POST" action="{{ url_for('complaints.create') }}">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="complainant">投诉人</label>
+                <input type="text" id="complainant" name="complainant" required class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="contact_phone">联系电话</label>
+                <input type="text" id="contact_phone" name="contact_phone" required class="form-control">
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="complaint_type">投诉类型</label>
+            <select id="complaint_type" name="complaint_type" required class="form-control">
+                <option value="服务态度">服务态度</option>
+                <option value="设施问题">设施问题</option>
+                <option value="环境卫生">环境卫生</option>
+                <option value="安全隐患">安全隐患</option>
+                <option value="价格争议">价格争议</option>
+                <option value="其他">其他</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="location">事发地点</label>
+            <input type="text" id="location" name="location" class="form-control">
+        </div>
+        <div class="form-group">
+            <label for="content">投诉内容</label>
+            <textarea id="content" name="content" rows="5" required class="form-control"></textarea>
+        </div>
+        <div class="form-group">
+            <label for="handler">指派处理人</label>
+            <input type="text" id="handler" name="handler" class="form-control">
+        </div>
+        <button type="submit" class="btn btn-primary">提交</button>
+    </form>
+</div>
+{% endblock %}

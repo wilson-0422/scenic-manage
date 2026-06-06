@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}票务统计 - 景区业态管理系统{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>票务统计</h2>
+    <a href="{{ url_for('tickets.list_view') }}" class="btn">返回票务列表</a>
+</div>
+<div class="filter-bar">
+    <form method="GET" action="{{ url_for('tickets.stats') }}" class="filter-form">
+        <input type="date" name="start_date" value="{{ start_date or '' }}" class="form-control" placeholder="开始日期">
+        <input type="date" name="end_date" value="{{ end_date or '' }}" class="form-control" placeholder="结束日期">
+        <button type="submit" class="btn btn-secondary">查询</button>
+    </form>
+</div>
+<div class="stats-grid">
+    <div class="stat-card">
+        <h3>按票种统计</h3>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>票种</th>
+                    <th>类别</th>
+                    <th>已售</th>
+                    <th>总收入</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in ticket_stats %}
+                <tr>
+                    <td>{{ s.ticket_type }}</td>
+                    <td>{{ s.category }}</td>
+                    <td>{{ s.total_sold }}</td>
+                    <td>¥{{ "%.2f"|format(s.total_revenue or 0) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="stat-card">
+        <h3>按渠道统计</h3>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>渠道</th>
+                    <th>已售</th>
+                    <th>收入</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in channel_stats %}
+                <tr>
+                    <td>{{ c.channel }}</td>
+                    <td>{{ c.total_sold }}</td>
+                    <td>¥{{ "%.2f"|format(c.total_revenue or 0) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+<div class="stat-card">
+    <h3>近30天每日收入</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>日期</th>
+                <th>售票数</th>
+                <th>收入</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for d in daily_revenue %}
+            <tr>
+                <td>{{ d.sale_date }}</td>
+                <td>{{ d.total_sold }}</td>
+                <td>¥{{ "%.2f"|format(d.revenue or 0) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}注册 - 景区业态管理系统{% endblock %}
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <h2>用户注册</h2>
+        <form method="POST" action="{{ url_for('auth.register') }}">
+            <div class="form-group">
+                <label for="username">用户名</label>
+                <input type="text" id="username" name="username" required class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="real_name">真实姓名</label>
+                <input type="text" id="real_name" name="real_name" required class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="password">密码</label>
+                <input type="password" id="password" name="password" required class="form-control">
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">注册</button>
+        </form>
+        <div class="auth-footer">
+            <p>已有账号？<a href="{{ url_for('auth.login') }}">去登录</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

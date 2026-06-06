@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}新增商户 - 景区业态管理系统{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>新增商户</h2>
+    <a href="{{ url_for('merchants.list_view') }}" class="btn">返回列表</a>
+</div>
+<div class="form-card">
+    <form method="POST" action="{{ url_for('merchants.create') }}">
+        <div class="form-group">
+            <label for="name">商户名称</label>
+            <input type="text" id="name" name="name" required class="form-control">
+        </div>
+        <div class="form-group">
+            <label for="category">商户类别</label>
+            <select id="category" name="category" required class="form-control">
+                <option value="餐饮">餐饮</option>
+                <option value="零售">零售</option>
+                <option value="娱乐">娱乐</option>
+                <option value="服务">服务</option>
+            </select>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="contact_person">联系人</label>
+                <input type="text" id="contact_person" name="contact_person" required class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="contact_phone">联系电话</label>
+                <input type="text" id="contact_phone" name="contact_phone" required class="form-control">
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="location">位置</label>
+            <input type="text" id="location" name="location" required class="form-control">
+        </div>
+        <div class="form-group">
+            <label for="status">状态</label>
+            <select id="status" name="status" class="form-control">
+                <option value="运营中">运营中</option>
+                <option value="装修中">装修中</option>
+                <option value="已停业">已停业</option>
+            </select>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="contract_start">合同开始日期</label>
+                <input type="date" id="contract_start" name="contract_start" required class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="contract_end">合同结束日期</label>
+                <input type="date" id="contract_end" name="contract_end" required class="form-control">
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="monthly_rent">月租金（元）</label>
+            <input type="number" id="monthly_rent" name="monthly_rent" step="0.01" value="0" class="form-control">
+        </div>
+        <div class="form-group">
+            <label for="description">备注</label>
+            <textarea id="description" name="description" rows="3" class="form-control"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">提交</button>
+    </form>
+</div>
+{% endblock %}

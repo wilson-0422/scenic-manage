@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% block title %}仪表盘 - 景区业态管理系统{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>管理仪表盘</h2>
+</div>
+<div class="stats-grid">
+    <div class="stat-card stat-primary">
+        <div class="stat-number">{{ total_merchants }}</div>
+        <div class="stat-label">商户总数</div>
+    </div>
+    <div class="stat-card stat-success">
+        <div class="stat-number">{{ total_equipment }}</div>
+        <div class="stat-label">设备总数</div>
+    </div>
+    <div class="stat-card stat-warning">
+        <div class="stat-number">{{ total_tickets_sold }}</div>
+        <div class="stat-label">累计售票</div>
+    </div>
+    <div class="stat-card stat-info">
+        <div class="stat-number">¥{{ "%.0f"|format(total_revenue) }}</div>
+        <div class="stat-label">累计收入</div>
+    </div>
+    <div class="stat-card stat-danger">
+        <div class="stat-number">{{ total_complaints }}</div>
+        <div class="stat-label">投诉总数</div>
+    </div>
+</div>
+<div class="dashboard-grid">
+    <div class="stat-card">
+        <h3>商户状态分布</h3>
+        {% for status, count in merchant_status.items() %}
+        <div class="stat-row">
+            <span>{{ status }}</span>
+            <span>{{ count }}</span>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="stat-card">
+        <h3>活动状态分布</h3>
+        {% for status, count in event_status.items() %}
+        <div class="stat-row">
+            <span>{{ status }}</span>
+            <span>{{ count }}</span>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="stat-card">
+        <h3>投诉状态分布</h3>
+        {% for status, count in complaint_status.items() %}
+        <div class="stat-row">
+            <span>{{ status }}</span>
+            <span>{{ count }}</span>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="stat-card">
+        <h3>投诉类型分布</h3>
+        {% for ctype, count in complaint_type.items() %}
+        <div class="stat-row">
+            <span>{{ ctype }}</span>
+            <span>{{ count }}</span>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+<div class="dashboard-grid">
+    <div class="stat-card">
+        <h3>今日排班</h3>
+        {% for s in today_schedules %}
+        <div class="stat-row">
+            <span>{{ s.equipment.name }}</span>
+            <span>{{ s.start_time }} - {{ s.end_time }} ({{ s.operator }})</span>
+        </div>
+        {% else %}
+        <p class="empty">今日无排班</p>
+        {% endfor %}
+    </div>
+    <div class="stat-card">
+        <h3>即将举办的活动</h3>
+        {% for e in upcoming_events %}
+        <div class="stat-row">
+            <span>{{ e.name }}</span>
+            <span>{{ e.start_date }} ({{ e.responsible_person }})</span>
+        </div>
+        {% else %}
+        <p class="empty">暂无即将举办的活动</p>
+        {% endfor %}
+    </div>
+</div>
+<div class="stat-card">
+    <h3>近7天收入趋势</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>日期</th>
+                <th>售票数</th>
+                <th>收入</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for d in daily_revenue %}
+            <tr>
+                <td>{{ d.sale_date }}</td>
+                <td>{{ d.total_sold }}</td>
+                <td>¥{{ "%.2f"|format(d.revenue or 0) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+<div class="stat-card">
+    <h3>渠道销售统计</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>渠道</th>
+                <th>已售</th>
+                <th>收入</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in channel_stats %}
+            <tr>
+                <td>{{ c.channel }}</td>
+                <td>{{ c.total_sold }}</td>
+                <td>¥{{ "%.2f"|format(c.total_revenue or 0) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

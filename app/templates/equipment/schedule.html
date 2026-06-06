@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}设备排班 - 景区业态管理系统{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h2>游乐设备排班</h2>
+    <a href="{{ url_for('equipment.list_view') }}" class="btn">设备列表</a>
+</div>
+<div class="form-card">
+    <h3>新增排班</h3>
+    <form method="POST" action="{{ url_for('equipment.schedule') }}">
+        <div class="form-group">
+            <label for="equipment_id">选择设备</label>
+            <select id="equipment_id" name="equipment_id" required class="form-control">
+                {% for e in equipment_list %}
+                <option value="{{ e.id }}">{{ e.name }} ({{ e.equipment_type }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="schedule_date">排班日期</label>
+                <input type="date" id="schedule_date" name="schedule_date" required class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="operator">操作员</label>
+                <input type="text" id="operator" name="operator" required class="form-control">
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="start_time">开始时间</label>
+                <input type="time" id="start_time" name="start_time" required class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="end_time">结束时间</label>
+                <input type="time" id="end_time" name="end_time" required class="form-control">
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="status">状态</label>
+            <select id="status" name="status" class="form-control">
+                <option value="待执行">待执行</option>
+                <option value="执行中">执行中</option>
+                <option value="已完成">已完成</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="remarks">备注</label>
+            <textarea id="remarks" name="remarks" rows="2" class="form-control"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">创建排班</button>
+    </form>
+</div>
+<h3>排班列表</h3>
+<div class="table-responsive">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>设备</th>
+                <th>日期</th>
+                <th>时间</th>
+                <th>操作员</th>
+                <th>状态</th>
+                <th>备注</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in schedules %}
+            <tr>
+                <td>{{ s.equipment.name }}</td>
+                <td>{{ s.schedule_date }}</td>
+                <td>{{ s.start_time }} - {{ s.end_time }}</td>
+                <td>{{ s.operator }}</td>
+                <td><span class="badge badge-{{ 'success' if s.status == '已完成' else 'warning' if s.status == '执行中' else 'info' }}">{{ s.status }}</span></td>
+                <td>{{ s.remarks or '-' }}</td>
+                <td>
+                    <form method="POST" action="{{ url_for('equipment.update_schedule_status', schedule_id=s.id) }}" style="display:inline">
+                        <select name="status" class="form-control form-control-sm" onchange="this.form.submit()">
+                            <option value="待执行" {% if s.status == '待执行' %}selected{% endif %}>待执行</option>
+                            <option value="执行中" {% if s.status == '执行中' %}selected{% endif %}>执行中</option>
+                            <option value="已完成" {% if s.status == '已完成' %}selected{% endif %}>已完成</option>
+                        </select>
+                    </form>
+                    <form method="POST" action="{{ url_for('equipment.delete_schedule_view', schedule_id=s.id) }}" style="display:inline" onsubmit="return confirm('确认删除此排班？')">
+                        <button type="submit" class="btn btn-sm btn-danger">删除</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="7" class="empty">暂无排班数据</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

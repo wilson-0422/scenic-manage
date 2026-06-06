@@ -1,0 +1,21 @@
+<nav class="navbar">
+    <div class="navbar-brand">
+        <a href="{{ url_for('main.dashboard') }}">景区业态管理系统</a>
+    </div>
+    {% if current_user.is_authenticated %}
+    <div class="navbar-menu">
+        <a href="{{ url_for('main.dashboard') }}" class="nav-link">仪表盘</a>
+        <a href="{{ url_for('merchants.list_view') }}" class="nav-link">商户管理</a>
+        <a href="{{ url_for('equipment.list_view') }}" class="nav-link">设备管理</a>
+        <a href="{{ url_for('equipment.schedule') }}" class="nav-link">设备排班</a>
+        <a href="{{ url_for('tickets.list_view') }}" class="nav-link">票务管理</a>
+        <a href="{{ url_for('tickets.stats') }}" class="nav-link">票务统计</a>
+        <a href="{{ url_for('events.list_view') }}" class="nav-link">活动管理</a>
+        <a href="{{ url_for('complaints.list_view') }}" class="nav-link">投诉管理</a>
+    </div>
+    <div class="navbar-user">
+        <span>{{ current_user.real_name }}</span>
+        <a href="{{ url_for('auth.logout') }}" class="btn btn-sm">退出</a>
+    </div>
+    {% endif %}
+</nav>
